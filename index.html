@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma Affinity — Race Victory Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Uma Affinity — Race Victory Tracker</h1>
+  <p>Plan shared race victories to maximize inheritance affinity</p>
+</header>
+<div class="wrap">
+  <div class="mode-bar">
+    <div class="mode-tog" id="modeTog">
+      <button class="on" data-m="current">Current (Global)</button>
+      <button data-m="future">Future (G1 Only)</button>
+    </div>
+    <span class="mode-info" id="modeInfo">G1/G2/G3 shared wins = +1 each</span>
+    <div class="io-bar">
+      <button class="btn io-btn" id="exportBtn" data-tooltip="Download saved parents as JSON">⬇ Export saves</button>
+      <button class="btn io-btn" id="importBtn" data-tooltip="Load parent list from JSON">⬆ Import saves</button>
+      <button class="btn io-btn vet-btn" id="vetImportBtn" data-tooltip="Import veteran data.json from UmaExtractor">📊 Import veteran data</button>
+      <input type="file" id="importFile" accept=".json" style="display:none">
+      <input type="file" id="vetFile" accept=".json" style="display:none">
+    </div>
+  </div>
+
+  <div class="grid-top">
+    <!-- Parent A -->
+    <div class="panel">
+      <div class="ph"><div class="dot blue"></div><h2>Parent A</h2></div>
+      <div class="pb">
+        <div class="save-row">
+          <input class="name-input" id="nameA" placeholder="Name this uma…" data-slot="A">
+          <button class="btn save-btn" data-slot="A" data-action="save" data-tooltip="Save to parent list">💾 Save</button>
+          <div class="load-wrap">
+            <button class="btn load-btn" data-slot="A" data-tooltip="Load from parent list">📂 Load</button>
+            <div class="load-drop" id="ldA"></div>
+          </div>
+          <div class="load-wrap">
+            <button class="btn vet-load-btn" data-slot="A" data-tooltip="Load from imported veteran data">📊 Data</button>
+            <div class="load-drop vet-drop" id="vdA"></div>
+          </div>
+          <button class="btn clear-slot-btn" data-slot="A" data-tooltip="Clear this slot">🗑</button>
+        </div>
+        <input class="sinput" placeholder="Filter races…" data-slot="A">
+        <div class="btns">
+          <button class="btn" data-action="sel" data-slot="A">✓ All visible</button>
+          <button class="btn" data-action="clr" data-slot="A">✗ Clear visible</button>
+        </div>
+        <div class="rl-scroll" id="rlA"></div>
+      </div>
+    </div>
+    <!-- Parent B -->
+    <div class="panel">
+      <div class="ph"><div class="dot pink"></div><h2>Parent B</h2></div>
+      <div class="pb">
+        <div class="save-row">
+          <input class="name-input" id="nameB" placeholder="Name this uma…" data-slot="B">
+          <button class="btn save-btn" data-slot="B" data-action="save" data-tooltip="Save to parent list">💾 Save</button>
+          <div class="load-wrap">
+            <button class="btn load-btn" data-slot="B" data-tooltip="Load from parent list">📂 Load</button>
+            <div class="load-drop" id="ldB"></div>
+          </div>
+          <div class="load-wrap">
+            <button class="btn vet-load-btn" data-slot="B" data-tooltip="Load from imported veteran data">📊 Data</button>
+            <div class="load-drop vet-drop" id="vdB"></div>
+          </div>
+          <button class="btn clear-slot-btn" data-slot="B" data-tooltip="Clear this slot">🗑</button>
+        </div>
+        <input class="sinput" placeholder="Filter races…" data-slot="B">
+        <div class="btns">
+          <button class="btn" data-action="sel" data-slot="B">✓ All visible</button>
+          <button class="btn" data-action="clr" data-slot="B">✗ Clear visible</button>
+        </div>
+        <div class="rl-scroll" id="rlB"></div>
+      </div>
+    </div>
+    <!-- Future Partner -->
+    <div class="panel">
+      <div class="ph"><div class="dot purple"></div><h2>Future Partner <span class="opt">(optional)</span></h2></div>
+      <div class="pb">
+        <div class="save-row">
+          <input class="name-input" id="nameP" placeholder="Name this uma…" data-slot="P">
+          <button class="btn save-btn" data-slot="P" data-action="save" data-tooltip="Save to parent list">💾 Save</button>
+          <div class="load-wrap">
+            <button class="btn load-btn" data-slot="P" data-tooltip="Load from parent list">📂 Load</button>
+            <div class="load-drop" id="ldP"></div>
+          </div>
+          <div class="load-wrap">
+            <button class="btn vet-load-btn" data-slot="P" data-tooltip="Load from imported veteran data">📊 Data</button>
+            <div class="load-drop vet-drop" id="vdP"></div>
+          </div>
+          <button class="btn clear-slot-btn" data-slot="P" data-tooltip="Clear this slot">🗑</button>
+        </div>
+        <input class="sinput" placeholder="Filter races…" data-slot="P">
+        <div class="btns">
+          <button class="btn" data-action="sel" data-slot="P">✓ All visible</button>
+          <button class="btn" data-action="clr" data-slot="P">✗ Clear visible</button>
+        </div>
+        <div class="rl-scroll" id="rlP"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Output -->
+  <div class="panel full">
+    <div class="ph">
+      <div class="dot gold"></div>
+      <h2>Race Checklist — Current Training Run</h2>
+      <div style="flex:1"></div>
+      <div class="scores-inline">
+        <span class="si">Bonus: <strong id="vTotal">0</strong></span>
+      </div>
+      <button class="btn reset-btn" id="resetBtn">↺ Reset checkboxes</button>
+    </div>
+    <div class="pb">
+      <div style="font-size:.72rem;color:var(--txt3);margin-bottom:8px;">Aptitude filter (races outside filter shown dimmed, not removed):</div>
+      <div class="apt-row" id="aptRow">
+        <label class="apt on"><input type="checkbox" checked data-k="turf">Turf</label>
+        <label class="apt"><input type="checkbox" data-k="dirt">Dirt</label>
+        <label class="apt"><input type="checkbox" data-k="short">Short</label>
+        <label class="apt on"><input type="checkbox" checked data-k="mile">Mile</label>
+        <label class="apt on"><input type="checkbox" checked data-k="medium">Medium</label>
+        <label class="apt"><input type="checkbox" data-k="long">Long</label>
+      </div>
+      <div id="checklist"><div class="empty">Mark race victories for parents/partner above to see your target race list.</div></div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
